@@ -311,3 +311,5 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-11-26: versione 1.0.0+10 per il test chiuso: annunci anche in Dati, Sezioni e Informazioni.
 - 2026-11-26: 1.0.0+10 caricata da Fabio nel test chiuso, con la scheda dello store aggiornata (gratuita, senza limite).
 - 2026-11-26: app per pagare verificate sul telefono di Fabio (Satispay, Google Wallet, Samsung Wallet, PayPal, Intesa Sanpaolo, Klarna via NFC); telefono di Fabio come dispositivo di prova in AdMob.
+- 2026-12-10: accesso alla produzione concesso da Google; si pubblica la 1.0.0+10 già provata nel test chiuso.
+- 2026-12-11: app pubblica su Google Play; sul sito il pulsante "Scarica da Google Play" sostituisce "Disponibile prossimamente" (pulsante nostro, non il badge di Google, per non dover seguire le regole sui suoi marchi).

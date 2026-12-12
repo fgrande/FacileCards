@@ -35,10 +35,12 @@ Non ripetere qui le decisioni (stanno nell'analisi): qui solo cosa è fatto e co
 
 Fase 1 del percorso (sezione 7 dell'analisi) in corso. Database Drift con schema versione 1: il 20 nov Fabio ha disinstallato l'app dal suo telefono (l'unico dove era installata), quindi si è ripartiti dallo schema attuale senza migrazioni. Da quando l'app sarà di nuovo su un telefono con dati veri, ogni cambio di schema si fa con un passo di migrazione (copia di sicurezza già pronta in `migration_backup.dart`).
 
-**Prossimo passo:** il test chiuso fa il suo corso (17 tester iscritti dal 25 nov); dopo 14 giorni di fila con almeno 12 iscritti (dal 9 dic circa) Fabio chiede l'accesso alla produzione. Intanto: verificare sul telefono le app per pagare proposte e decidere il formato del codice scritto a mano.
+**Prossimo passo:** collegare in AdMob l'app `~7708372032` a Google Play (`eu.facilecards.app`), ora che l'app è pubblica; poi seguire i primi riscontri degli utenti.
 
 ### Fatto
 
+- 2026-12-11: FacileCards pubblica su Google Play in produzione (1.0.0+10, Fabio). Sito: al posto di "Disponibile prossimamente" un pulsante blu "Scarica da Google Play" ("Get it on Google Play", "Télécharger sur Google Play") verso la scheda dello store nella lingua della pagina; pulsante nostro, senza il badge ufficiale di Google. Visto in anteprima.
+- 2026-12-10: Google ha concesso l'accesso alla produzione (Fabio), dopo il test chiuso iniziato il 24 nov.
 - 2026-11-16: analisi, 45 videate chiare e scure, dominio `facilecards.eu`, repository unico.
 - 2026-11-16: progetto Flutter creato (`eu.facilecards.app`, minSdk 24); prototipo con lettura reale del codice e disegno del codice a barre.
 - 2026-11-16: database Drift (sezioni, tipologie, tessere, foto, impostazioni); catalogo iniziale delle tipologie (iniziali su colore), riallineato a ogni avvio.
@@ -125,8 +127,7 @@ Fase 1 del percorso (sezione 7 dell'analisi) in corso. Database Drift con schema
 
 - Prova in cassa: altri riscontri dai tester (prime due riuscite il 25 nov, Pam e Payback da Carrefour).
 - B1: formati dei codici delle catene del catalogo, da verificare con le tessere vere (finché non si sa, nessun formato obbligatorio).
-- Sito: `app-ads.txt` con la riga di AdMob, link a Google Play al posto di "Disponibile prossimamente" e far rileggere l'informativa (aggiornata il 19 nov alle funzioni attuali; la rilegge la moglie di Fabio, che avvisa quando è fatto). L'app esce con annunci, quindi le frasi su annunci, consenso e Internet restano.
+- Sito: far rileggere l'informativa (aggiornata il 19 nov alle funzioni attuali; la rilegge la moglie di Fabio, che avvisa quando è fatto). L'app esce con annunci, quindi le frasi su annunci, consenso e Internet restano.
 - Materiali per lo store e dichiarazioni nella Play Console (C1, C2): l'app contiene annunci e usa l'ID pubblicità (permesso `AD_ID` aggiunto dalla libreria di Google), sicurezza dei dati come da AdMob; rileggere l'informativa prima della pubblicazione.
 - AdMob: dopo l'uscita in produzione collegare a Google Play (`eu.facilecards.app`) l'app AdMob `~7708372032`, quella scritta nel manifest; AdMob trova solo le app pubbliche, non quelle in test chiuso. Non collegare allo store la `~5734978640`.
 - AdMob: cancellare l'app `ca-app-pub-4977111287348568~5734978640`, doppione creato per errore (24 nov) e non usato dall'app. Il 24 nov AdMob non lasciava rimuoverla: riprovare più avanti (App → Impostazioni app → Rimuovi app).
-- Richiesta di accesso alla produzione nella Play Console dopo 14 giorni di test chiuso con almeno 12 tester (17 iscritti dal 25 nov: dal 9 dic circa; sezione 8 dell'analisi).
