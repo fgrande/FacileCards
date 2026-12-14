@@ -313,3 +313,4 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-11-26: app per pagare verificate sul telefono di Fabio (Satispay, Google Wallet, Samsung Wallet, PayPal, Intesa Sanpaolo, Klarna via NFC); telefono di Fabio come dispositivo di prova in AdMob.
 - 2026-12-10: accesso alla produzione concesso da Google; si pubblica la 1.0.0+10 già provata nel test chiuso.
 - 2026-12-11: app pubblica su Google Play; sul sito il pulsante "Scarica da Google Play" sostituisce "Disponibile prossimamente" (pulsante nostro, non il badge di Google, per non dover seguire le regole sui suoi marchi).
+- 2026-12-14: sito: riquadro sulla richiesta di una tessera mancante, per chi non trova il proprio negozio; chiarisce che della scansione si usa solo il tipo di codice, mai il codice.

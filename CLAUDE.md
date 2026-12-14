@@ -39,6 +39,7 @@ Fase 1 del percorso (sezione 7 dell'analisi) in corso. Database Drift con schema
 
 ### Fatto
 
+- 2026-12-14: sito: riquadro "Non trovi la tua tessera?" nelle tre pagine iniziali (Fabio): come chiedere di aggiungere un negozio (da Nuova tessera o dalle Impostazioni, email preparata e inviata dall'utente), la scansione ricava solo il tipo di codice a barre e il numero di caratteri, il codice non viene mai inviato; nel frattempo Tessera generica. Visto in anteprima.
 - 2026-12-11: FacileCards pubblica su Google Play in produzione (1.0.0+10, Fabio). Sito: al posto di "Disponibile prossimamente" un pulsante blu "Scarica da Google Play" ("Get it on Google Play", "Télécharger sur Google Play") verso la scheda dello store nella lingua della pagina; pulsante nostro, senza il badge ufficiale di Google. Visto in anteprima.
 - 2026-12-10: Google ha concesso l'accesso alla produzione (Fabio), dopo il test chiuso iniziato il 24 nov.
 - 2026-11-16: analisi, 45 videate chiare e scure, dominio `facilecards.eu`, repository unico.
