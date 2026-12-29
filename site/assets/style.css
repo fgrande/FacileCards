@@ -73,6 +73,7 @@ a { color: var(--accent); }
 .card.support h2 { margin-top: 0; }
 .button {
   display: inline-flex;
+  margin: 0 .5rem .5rem 0;
   align-items: center;
   gap: .5rem;
   padding: .7rem 1.4rem;
@@ -83,6 +84,14 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 .button:hover { filter: brightness(1.08); }
+/* Pulsante non ancora attivo (App Store): grigio, non cliccabile. */
+.button.disabled {
+  background: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--muted);
+  cursor: default;
+}
+.button.disabled:hover { filter: none; }
 .button svg { flex: none; }
 /* Colori del pulsante di Buy Me a Coffee, uguali in chiaro e scuro. */
 .button.bmc {
