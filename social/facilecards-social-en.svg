@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" font-family="Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect width="1080" height="1080" fill="#1F5FD6"/>
+<circle cx="980" cy="90" r="260" fill="#ffffff" opacity=".06"/><circle cx="60" cy="1030" r="200" fill="#ffffff" opacity=".05"/>
+<g transform="translate(40 30) scale(0.78)"><g transform="translate(60 152)"><rect x="14" y="18" width="392" height="246" rx="34" fill="#17479F" transform="rotate(-8 196 123)"/></g>
+<g transform="translate(60 134) rotate(-8 196.0 123.0) scale(0.98)">
+  <rect width="400" height="251.0204081632653" rx="34" fill="#FFFFFF"/>
+  <rect x="28" y="30" width="120" height="16" rx="8" fill="#1F5FD6" opacity=".55"/>
+  <rect x="28" y="181.0204081632653" width="3" height="42" fill="#1F5FD6" opacity=".55"/><rect x="37" y="181.0204081632653" width="5" height="42" fill="#1F5FD6" opacity=".55"/><rect x="46" y="181.0204081632653" width="3" height="42" fill="#1F5FD6" opacity=".55"/><rect x="55" y="181.0204081632653" width="6" height="42" fill="#1F5FD6" opacity=".55"/><rect x="64" y="181.0204081632653" width="4" height="42" fill="#1F5FD6" opacity=".55"/><rect x="73" y="181.0204081632653" width="3" height="42" fill="#1F5FD6" opacity=".55"/><rect x="82" y="181.0204081632653" width="5" height="42" fill="#1F5FD6" opacity=".55"/><rect x="91" y="181.0204081632653" width="3" height="42" fill="#1F5FD6" opacity=".55"/><rect x="100" y="181.0204081632653" width="6" height="42" fill="#1F5FD6" opacity=".55"/><rect x="109" y="181.0204081632653" width="3" height="42" fill="#1F5FD6" opacity=".55"/><rect x="118" y="181.0204081632653" width="4" height="42" fill="#1F5FD6" opacity=".55"/><rect x="127" y="181.0204081632653" width="5" height="42" fill="#1F5FD6" opacity=".55"/>
+  <g transform="translate(206 33.51020408163265) scale(1.32)"><g fill="#1F5FD6">
+  <rect x="6" y="62" width="26" height="70" rx="7"/>
+  <g transform="rotate(14 66 62)"><rect x="50" y="4" width="32" height="74" rx="16"/></g>
+  <rect x="40" y="56" width="88" height="24" rx="12"/>
+  <rect x="40" y="76" width="94" height="22" rx="11"/>
+  <rect x="40" y="94" width="88" height="22" rx="11"/>
+  <rect x="40" y="112" width="76" height="20" rx="10"/>
+  <rect x="40" y="62" width="60" height="64"/>
+</g>
+<g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+  <line x1="92" y1="78" x2="124" y2="78"/>
+  <line x1="92" y1="96" x2="128" y2="96"/>
+  <line x1="92" y1="114" x2="122" y2="114"/>
+</g></g>
+</g>
+</g>
+<text x="440" y="175" font-size="74" font-weight="800" fill="#fff">FacileCards</text>
+<text x="442" y="240" font-size="38" fill="#fff" opacity=".92">Your cards, right away.</text>
+<text x="442" y="290" font-size="26" fill="#fff" opacity=".75">Your loyalty cards on your phone,</text>
+<text x="442" y="326" font-size="26" fill="#fff" opacity=".75">ready to show at the checkout.</text>
+<g transform="translate(80 385)">
+<rect width="920" height="98" rx="24" fill="#ffffff" opacity=".1"/>
+<circle cx="58" cy="49.0" r="34" fill="#ffffff" opacity=".18"/>
+<g transform="translate(37 28.0) scale(1.75)"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></g>
+<text x="118" y="41.0" font-size="31" font-weight="700" fill="#fff">Fast</text>
+<text x="118" y="79.0" font-size="25" fill="#fff" opacity=".88">Your card is on screen in a moment, even offline.</text>
+</g>
+<g transform="translate(80 497)">
+<rect width="920" height="98" rx="24" fill="#ffffff" opacity=".1"/>
+<circle cx="58" cy="49.0" r="34" fill="#ffffff" opacity=".18"/>
+<g transform="translate(37 28.0) scale(1.75)"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 9v6M11 9v6M14 9v6M17 9v6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="118" y="41.0" font-size="31" font-weight="700" fill="#fff">Ready in seconds</text>
+<text x="118" y="79.0" font-size="25" fill="#fff" opacity=".88">Scan the code from the card or from a photo.</text>
+</g>
+<g transform="translate(80 609)">
+<rect width="920" height="98" rx="24" fill="#ffffff" opacity=".1"/>
+<circle cx="58" cy="49.0" r="34" fill="#ffffff" opacity=".18"/>
+<g transform="translate(37 28.0) scale(1.75)"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="#fff" stroke-width="2.2"/></g>
+<text x="118" y="41.0" font-size="31" font-weight="700" fill="#fff">Everything stays on your phone</text>
+<text x="118" y="79.0" font-size="25" fill="#fff" opacity=".88">No account, no cloud: your data stays yours.</text>
+</g>
+<g transform="translate(80 721)">
+<rect width="920" height="98" rx="24" fill="#ffffff" opacity=".1"/>
+<circle cx="58" cy="49.0" r="34" fill="#ffffff" opacity=".18"/>
+<g transform="translate(37 28.0) scale(1.75)"><circle cx="17" cy="5.5" r="2.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17" cy="18.5" r="2.6" fill="none" stroke="#fff" stroke-width="2.2"/><path d="m8.8 10.7 6-3.8M8.8 13.3l6 3.8" stroke="#fff" stroke-width="2.2"/></g>
+<text x="118" y="41.0" font-size="31" font-weight="700" fill="#fff">Organised and shareable</text>
+<text x="118" y="79.0" font-size="25" fill="#fff" opacity=".88">Your own sections; send a card to anyone you like.</text>
+</g>
+<g transform="translate(80 833)">
+<rect width="920" height="98" rx="24" fill="#ffffff" opacity=".1"/>
+<circle cx="58" cy="49.0" r="34" fill="#ffffff" opacity=".18"/>
+<g transform="translate(37 28.0) scale(1.75)"><path d="M6.5 12c0-2 1.5-3.5 3.3-3.5 3.4 0 4.4 7 7.9 7 1.8 0 3.3-1.5 3.3-3.5s-1.5-3.5-3.3-3.5c-3.5 0-4.5 7-7.9 7C5 15.5 3.5 14 3.5 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="118" y="41.0" font-size="31" font-weight="700" fill="#fff">Free, no limits</text>
+<text x="118" y="79.0" font-size="25" fill="#fff" opacity=".88">As many cards as you want, no subscriptions.</text>
+</g>
+<g transform="translate(80 1010)">
+<rect x="0" y="-48" width="440" height="72" rx="36" fill="#fff"/>
+<text x="220" y="0" font-size="28" font-weight="700" fill="#1F5FD6" text-anchor="middle">Free on Google Play</text>
+<text x="920" y="0" font-size="30" font-weight="600" fill="#fff" text-anchor="end">facilecards.eu</text>
+</g>
+</svg>

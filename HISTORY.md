@@ -315,3 +315,5 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-12-11: app pubblica su Google Play; sul sito il pulsante "Scarica da Google Play" sostituisce "Disponibile prossimamente" (pulsante nostro, non il badge di Google, per non dover seguire le regole sui suoi marchi).
 - 2026-12-14: sito: riquadro sulla richiesta di una tessera mancante, per chi non trova il proprio negozio; chiarisce che della scansione si usa solo il tipo di codice, mai il codice.
 - 2026-12-29: sito: pulsante App Store disattivato, "prossimamente", per annunciare la versione iPhone; senza il logo di Apple, come per Google Play.
+- 2026-12-29: cartella `social/` con la prima immagine per pubblicizzare l'app sui social (quadrata, in italiano), disegnata in SVG come le immagini dello store.
+- 2026-12-29: immagine per i social anche in inglese e francese.
