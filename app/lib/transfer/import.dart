@@ -133,6 +133,7 @@ Future<int> runImport(
           expiresOn: Value(c.expiresOn),
           createdAt: Value(c.createdAt ?? now),
           lastUsedAt: Value(c.lastUsedAt),
+          useScore: Value(c.useScore),
           favorite: Value(c.favorite),
           deletedAt: const Value(null),
         );

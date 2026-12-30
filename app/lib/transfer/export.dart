@@ -133,6 +133,7 @@ Future<ArchiveContent> collectContent(
       expiresOn: c.expiresOn,
       createdAt: backup ? c.createdAt : null,
       lastUsedAt: backup ? c.lastUsedAt : null,
+      useScore: backup ? c.useScore : 0,
       favorite: backup && c.favorite,
       photos: cardPhotos,
     ));

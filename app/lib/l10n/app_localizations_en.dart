@@ -262,6 +262,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortLastUsed => 'Last used';
 
   @override
+  String get sortFrequency => 'Most used';
+
+  @override
   String get sortName => 'Name A–Z';
 
   @override

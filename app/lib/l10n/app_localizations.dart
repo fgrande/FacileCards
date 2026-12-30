@@ -508,6 +508,12 @@ abstract class AppLocalizations {
   /// **'Ultimo utilizzo'**
   String get sortLastUsed;
 
+  /// No description provided for @sortFrequency.
+  ///
+  /// In it, this message translates to:
+  /// **'Più usate'**
+  String get sortFrequency;
+
   /// No description provided for @sortName.
   ///
   /// In it, this message translates to:

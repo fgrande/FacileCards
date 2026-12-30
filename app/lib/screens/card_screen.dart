@@ -59,7 +59,7 @@ class _CardScreenState extends State<CardScreen> {
   @override
   void initState() {
     super.initState();
-    _update(db.CardsCompanion(lastUsedAt: Value(DateTime.now())));
+    widget.database.markCardUsed(_card.id);
     PhotoStore.instance.then((s) {
       if (mounted) setState(() => _store = s);
     });

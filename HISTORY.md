@@ -317,3 +317,6 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-12-29: sito: pulsante App Store disattivato, "prossimamente", per annunciare la versione iPhone; senza il logo di Apple, come per Google Play.
 - 2026-12-29: cartella `social/` con la prima immagine per pubblicizzare l'app sui social (quadrata, in italiano), disegnata in SVG come le immagini dello store.
 - 2026-12-29: immagine per i social anche in inglese e francese.
+- 2026-12-30: ordinamento "Più usate" (decisione 125), con un punteggio che dimezza ogni 30 giorni perché contino le tessere usate spesso adesso; prima migrazione del database (schema 2) con l'app già sui telefoni, provata anche aggiornando la 1.0.0+10 sull'emulatore.
+- 2026-12-30: versione 1.0.1+11 ("Più usate"); X.Y.Z passa a 1.0.1 per il cambio del database. Provata anche come aggiornamento release su release, perché R8 agisce solo lì.
+- 2026-12-30: 1.0.1+12, stesso codice della +11 (codice di versione 11 già usato su Google Play).

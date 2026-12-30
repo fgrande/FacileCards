@@ -6,6 +6,7 @@ import 'migration_backup.dart';
 
 import 'catalog.dart';
 import 'sort_key.dart';
+import 'usage.dart';
 
 part 'database.g.dart';
 
@@ -38,7 +39,7 @@ abstract final class SettingKeys {
   static const expiryDays = 'expiryDays';
   static const theme = 'theme'; // 'system' | 'light' | 'dark'
   static const listView = 'listView'; // 'all' | 'bySection'
-  static const listSort = 'listSort'; // 'lastUsed' | 'name'
+  static const listSort = 'listSort'; // 'lastUsed' | 'frequency' | 'name'
   static const catalogSignature = 'catalogSignature'; // impronta del catalogo
   static const lastBackupAt = 'lastBackupAt'; // ultima "Esporta tutto"
   static const lastBackupUri = 'lastBackupUri'; // dove si è salvato (dec. 112)
@@ -98,6 +99,10 @@ class Cards extends Table {
   TextColumn get sectionId => text().references(Sections, #id)();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get lastUsedAt => dateTime().nullable()();
+
+  /// Frequenza d'uso (decisione 125, schema 2): punteggio al momento di
+  /// [lastUsedAt], che poi cala col tempo (vedi `usage.dart`).
+  RealColumn get useScore => real().withDefault(const Constant(0.0))();
   BoolColumn get favorite => boolean().withDefault(const Constant(false))();
   DateTimeColumn get deletedAt => dateTime().nullable()(); // cestino
 
@@ -148,7 +153,8 @@ class AppDatabase extends _$AppDatabase {
   /// schema salvato in `test/fixtures/` e una prova (decisione 88). Si
   /// riparte dalla 1 il 20 nov 2026: l'app non era installata da nessuna
   /// parte, quindi niente migrazioni dalle versioni di sviluppo.
-  static const currentSchemaVersion = 1;
+  /// Versione 2 (30 dic 2026, decisione 125): frequenza d'uso delle tessere.
+  static const currentSchemaVersion = 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -174,8 +180,17 @@ class AppDatabase extends _$AppDatabase {
     beforeOpen: (details) => syncCatalog(),
     // Un passo per versione, in ordine (`if (from < 2) {...}` e così via).
     // Prima di migrare il database si copia accanto all'originale (vedi
-    // [backupBeforeMigration]). Per ora nessun passo: c'è solo la versione 1.
-    onUpgrade: (m, from, to) async {},
+    // [backupBeforeMigration]).
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        // Frequenza d'uso: chi ha già aperto una tessera parte da 1 punto,
+        // così all'inizio "Più usate" somiglia a "Ultimo utilizzo".
+        await m.addColumn(cards, cards.useScore);
+        await customStatement(
+          'UPDATE cards SET use_score = 1 WHERE last_used_at IS NOT NULL',
+        );
+      }
+    },
   );
 
   /// Riallinea le tipologie al catalogo dell'app se l'impronta salvata è
@@ -199,6 +214,23 @@ class AppDatabase extends _$AppDatabase {
     });
     return true;
   }
+
+  /// La tessera è stata aperta (decisione 81): ultimo uso e frequenza.
+  Future<void> markCardUsed(String id, {DateTime? at}) => transaction(() async {
+    final now = at ?? DateTime.now();
+    final card = await (select(
+      cards,
+    )..where((c) => c.id.equals(id))).getSingleOrNull();
+    if (card == null) return;
+    await (update(cards)..where((c) => c.id.equals(id))).write(
+      CardsCompanion(
+        lastUsedAt: Value(now),
+        useScore: Value(
+          usageScoreAfterUse(card.useScore, card.lastUsedAt, now),
+        ),
+      ),
+    );
+  });
 
   Future<int> activeCardCount() async =>
       (await (select(cards)..where((c) => c.deletedAt.isNull())).get()).length;

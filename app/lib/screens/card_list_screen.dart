@@ -4,6 +4,7 @@ import '../ads.dart';
 import '../data/catalog.dart';
 import '../data/database.dart' as db;
 import '../data/sort_key.dart';
+import '../data/usage.dart';
 import '../expiry.dart';
 import '../format_utils.dart';
 import '../l10n/l10n.dart';
@@ -25,7 +26,19 @@ import '../ui.dart';
 
 enum _ViewMode { all, bySection }
 
-enum _SortMode { lastUsed, name }
+enum _SortMode {
+  lastUsed('lastUsed'),
+  frequency('frequency'),
+  name('name');
+
+  const _SortMode(this.key);
+
+  /// Come si salva nelle impostazioni ([db.SettingKeys.listSort]).
+  final String key;
+
+  static _SortMode fromKey(String key) =>
+      values.firstWhere((m) => m.key == key, orElse: () => lastUsed);
+}
 
 /// Videate 2 e 3: elenco delle tessere, tutte insieme o per sezione.
 class CardListScreen extends StatefulWidget {
@@ -120,7 +133,7 @@ class _CardListScreenState extends State<CardListScreen> {
         _view = view == 'bySection' ? _ViewMode.bySection : _ViewMode.all;
       }
       if (sort != null) {
-        _sort = sort == 'name' ? _SortMode.name : _SortMode.lastUsed;
+        _sort = _SortMode.fromKey(sort);
       }
       _types = {for (final t in types) t.id: t};
       _sections = {for (final s in sections) s.id: s};
@@ -136,9 +149,19 @@ class _CardListScreenState extends State<CardListScreen> {
     _loadRefs();
   }
 
-  int _compare(db.Card a, db.Card b) {
+  int _compare(db.Card a, db.Card b, DateTime now) {
     int byName() => compareNames(a.name, b.name);
     if (_sort == _SortMode.name) return byName();
+    if (_sort == _SortMode.frequency) {
+      // Decisione 125: le più usate di questo periodo in cima; a pari
+      // punteggio (per esempio le mai usate) come per ultimo utilizzo.
+      final c = usageScoreAt(
+        b.useScore,
+        b.lastUsedAt,
+        now,
+      ).compareTo(usageScoreAt(a.useScore, a.lastUsedAt, now));
+      if (c != 0) return c;
+    }
     final la = a.lastUsedAt, lb = b.lastUsedAt;
     if (la == null && lb == null) return byName();
     if (la == null) return 1; // le mai usate vanno in fondo
@@ -244,7 +267,8 @@ class _CardListScreenState extends State<CardListScreen> {
   List<Widget> _content(List<db.Card> all) {
     final now = DateTime.now();
     final q = _query.trim().toLowerCase();
-    final cards = all.where((c) => _matches(c, q)).toList()..sort(_compare);
+    final cards = all.where((c) => _matches(c, q)).toList()
+      ..sort((a, b) => _compare(a, b, now));
     if (all.isEmpty) {
       return [
         Padding(
@@ -346,10 +370,7 @@ class _CardListScreenState extends State<CardListScreen> {
       db.SettingKeys.listView,
       _view == _ViewMode.bySection ? 'bySection' : 'all',
     );
-    await d.setSetting(
-      db.SettingKeys.listSort,
-      _sort == _SortMode.name ? 'name' : 'lastUsed',
-    );
+    await d.setSetting(db.SettingKeys.listSort, _sort.key);
   }
 
   Future<void> _openSettings() async {
@@ -421,6 +442,10 @@ class _CardListScreenState extends State<CardListScreen> {
         value: _SortMode.lastUsed,
         child: Text(context.t.sortLastUsed),
       ),
+      PopupMenuItem(
+        value: _SortMode.frequency,
+        child: Text(context.t.sortFrequency),
+      ),
       PopupMenuItem(value: _SortMode.name, child: Text(context.t.sortName)),
     ],
     child: Container(
@@ -434,12 +459,11 @@ class _CardListScreenState extends State<CardListScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            _sort == _SortMode.lastUsed
-                ? context.t.sortLastUsed
-                : context.t.sortName,
-            style: TextStyle(color: c.text, fontSize: 14),
-          ),
+          Text(switch (_sort) {
+            _SortMode.lastUsed => context.t.sortLastUsed,
+            _SortMode.frequency => context.t.sortFrequency,
+            _SortMode.name => context.t.sortName,
+          }, style: TextStyle(color: c.text, fontSize: 14)),
           const SizedBox(width: 4),
           Icon(Icons.expand_more, color: c.muted, size: 22),
         ],

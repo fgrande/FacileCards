@@ -180,6 +180,7 @@ class ArchiveCard {
     this.expiresOn,
     this.createdAt,
     this.lastUsedAt,
+    this.useScore = 0,
     this.favorite = false,
     this.photos = const {},
   });
@@ -197,6 +198,9 @@ class ArchiveCard {
   /// Solo nel backup completo: dati personali che tornano al proprietario.
   final DateTime? createdAt;
   final DateTime? lastUsedAt;
+
+  /// Frequenza d'uso (decisione 125), riferita a [lastUsedAt].
+  final double useScore;
   final bool favorite;
 
   /// Lato ('front', 'back') → percorso della foto nell'archivio.
@@ -215,6 +219,7 @@ class ArchiveCard {
         if (createdAt != null) 'createdAt': createdAt!.toUtc().toIso8601String(),
         if (lastUsedAt != null)
           'lastUsedAt': lastUsedAt!.toUtc().toIso8601String(),
+        if (useScore > 0) 'useScore': useScore,
         if (favorite) 'favorite': true,
         if (photos.isNotEmpty) 'photos': photos,
       };
@@ -390,6 +395,7 @@ ArchiveContent decodeContent(Uint8List bytes) {
       expiresOn: _dateOnly(c['expiresOn']),
       createdAt: _dateTime(c['createdAt']),
       lastUsedAt: _dateTime(c['lastUsedAt']),
+      useScore: _score(c['useScore']),
       favorite: c['favorite'] == true,
       photos: cardPhotos,
     ));
@@ -425,6 +431,13 @@ DateTime? _dateTime(Object? v) {
   final d = v is String ? DateTime.tryParse(v) : null;
   if (d == null) throw const TransferException(TransferProblem.badDate);
   return d.toLocal();
+}
+
+/// Frequenza d'uso: un numero non negativo e non enorme; se manca (file di
+/// una versione precedente) vale 0. Un valore strano non blocca il file.
+double _score(Object? v) {
+  if (v is! num || !v.isFinite || v < 0) return 0;
+  return v > 1e6 ? 1e6 : v.toDouble();
 }
 
 DateTime? _dateOnly(Object? v) {

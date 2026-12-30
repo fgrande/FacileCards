@@ -31,6 +31,7 @@ void main() {
           expiresOn: DateTime(2027, 12, 31),
           createdAt: DateTime(2026, 10, 3, 9, 30),
           lastUsedAt: DateTime(2026, 11, 17, 18),
+          useScore: 2.5,
           favorite: true,
           photos: const {'front': 'photos/card-1-front.jpg'},
         ),
@@ -67,10 +68,12 @@ void main() {
       expect(c.expiresOn, DateTime(2027, 12, 31));
       expect(c.createdAt, DateTime(2026, 10, 3, 9, 30));
       expect(c.lastUsedAt, DateTime(2026, 11, 17, 18));
+      expect(c.useScore, 2.5);
       expect(c.favorite, isTrue);
       expect(back.photos['photos/card-1-front.jpg'], [1, 2, 3, 4, 5]);
       expect(back.cards[1].holder, isNull);
       expect(back.cards[1].favorite, isFalse);
+      expect(back.cards[1].useScore, 0); // assente nel file: vale 0
       // Il codice non si accorcia: gli spazi fanno parte del codice.
       expect(back.cards[1].code, 'ABC 123');
     });
@@ -240,6 +243,7 @@ void main() {
           sectionId: sectionId,
           favorite: const Value(true),
           lastUsedAt: Value(DateTime(2026, 11, 1)),
+          useScore: const Value(7),
           deletedAt: Value(trashed ? DateTime.now() : null)));
       return id;
     }
@@ -261,6 +265,7 @@ void main() {
       for (final c in content.cards) {
         expect(c.favorite, isFalse);
         expect(c.lastUsedAt, isNull);
+        expect(c.useScore, 0);
         expect(c.createdAt, isNull);
         expect(c.holder, isNull); // non indicato nella prova
       }

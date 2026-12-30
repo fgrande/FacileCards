@@ -20,4 +20,4 @@ void backupBeforeMigration(CommonDatabase db) {
 
 /// Deve coincidere con `AppDatabase.currentSchemaVersion` (controllato da una
 /// prova): qui non si importa il database, per non legarlo all'isolate.
-const migrationTargetVersion = 1;
+const migrationTargetVersion = 2;

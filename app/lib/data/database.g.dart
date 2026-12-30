@@ -1258,6 +1258,18 @@ class $CardsTable extends Cards with TableInfo<$CardsTable, Card> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _useScoreMeta = const VerificationMeta(
+    'useScore',
+  );
+  @override
+  late final GeneratedColumn<double> useScore = GeneratedColumn<double>(
+    'use_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
   static const VerificationMeta _favoriteMeta = const VerificationMeta(
     'favorite',
   );
@@ -1308,6 +1320,7 @@ class $CardsTable extends Cards with TableInfo<$CardsTable, Card> {
     sectionId,
     createdAt,
     lastUsedAt,
+    useScore,
     favorite,
     deletedAt,
     originId,
@@ -1400,6 +1413,12 @@ class $CardsTable extends Cards with TableInfo<$CardsTable, Card> {
         ),
       );
     }
+    if (data.containsKey('use_score')) {
+      context.handle(
+        _useScoreMeta,
+        useScore.isAcceptableOrUnknown(data['use_score']!, _useScoreMeta),
+      );
+    }
     if (data.containsKey('favorite')) {
       context.handle(
         _favoriteMeta,
@@ -1471,6 +1490,10 @@ class $CardsTable extends Cards with TableInfo<$CardsTable, Card> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_used_at'],
       ),
+      useScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}use_score'],
+      )!,
       favorite: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}favorite'],
@@ -1504,6 +1527,10 @@ class Card extends DataClass implements Insertable<Card> {
   final String sectionId;
   final DateTime createdAt;
   final DateTime? lastUsedAt;
+
+  /// Frequenza d'uso (decisione 125, schema 2): punteggio al momento di
+  /// [lastUsedAt], che poi cala col tempo (vedi `usage.dart`).
+  final double useScore;
   final bool favorite;
   final DateTime? deletedAt;
 
@@ -1522,6 +1549,7 @@ class Card extends DataClass implements Insertable<Card> {
     required this.sectionId,
     required this.createdAt,
     this.lastUsedAt,
+    required this.useScore,
     required this.favorite,
     this.deletedAt,
     this.originId,
@@ -1548,6 +1576,7 @@ class Card extends DataClass implements Insertable<Card> {
     if (!nullToAbsent || lastUsedAt != null) {
       map['last_used_at'] = Variable<DateTime>(lastUsedAt);
     }
+    map['use_score'] = Variable<double>(useScore);
     map['favorite'] = Variable<bool>(favorite);
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
@@ -1579,6 +1608,7 @@ class Card extends DataClass implements Insertable<Card> {
       lastUsedAt: lastUsedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastUsedAt),
+      useScore: Value(useScore),
       favorite: Value(favorite),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
@@ -1606,6 +1636,7 @@ class Card extends DataClass implements Insertable<Card> {
       sectionId: serializer.fromJson<String>(json['sectionId']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       lastUsedAt: serializer.fromJson<DateTime?>(json['lastUsedAt']),
+      useScore: serializer.fromJson<double>(json['useScore']),
       favorite: serializer.fromJson<bool>(json['favorite']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       originId: serializer.fromJson<String?>(json['originId']),
@@ -1626,6 +1657,7 @@ class Card extends DataClass implements Insertable<Card> {
       'sectionId': serializer.toJson<String>(sectionId),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'lastUsedAt': serializer.toJson<DateTime?>(lastUsedAt),
+      'useScore': serializer.toJson<double>(useScore),
       'favorite': serializer.toJson<bool>(favorite),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'originId': serializer.toJson<String?>(originId),
@@ -1644,6 +1676,7 @@ class Card extends DataClass implements Insertable<Card> {
     String? sectionId,
     DateTime? createdAt,
     Value<DateTime?> lastUsedAt = const Value.absent(),
+    double? useScore,
     bool? favorite,
     Value<DateTime?> deletedAt = const Value.absent(),
     Value<String?> originId = const Value.absent(),
@@ -1659,6 +1692,7 @@ class Card extends DataClass implements Insertable<Card> {
     sectionId: sectionId ?? this.sectionId,
     createdAt: createdAt ?? this.createdAt,
     lastUsedAt: lastUsedAt.present ? lastUsedAt.value : this.lastUsedAt,
+    useScore: useScore ?? this.useScore,
     favorite: favorite ?? this.favorite,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     originId: originId.present ? originId.value : this.originId,
@@ -1680,6 +1714,7 @@ class Card extends DataClass implements Insertable<Card> {
       lastUsedAt: data.lastUsedAt.present
           ? data.lastUsedAt.value
           : this.lastUsedAt,
+      useScore: data.useScore.present ? data.useScore.value : this.useScore,
       favorite: data.favorite.present ? data.favorite.value : this.favorite,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       originId: data.originId.present ? data.originId.value : this.originId,
@@ -1700,6 +1735,7 @@ class Card extends DataClass implements Insertable<Card> {
           ..write('sectionId: $sectionId, ')
           ..write('createdAt: $createdAt, ')
           ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('useScore: $useScore, ')
           ..write('favorite: $favorite, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('originId: $originId')
@@ -1720,6 +1756,7 @@ class Card extends DataClass implements Insertable<Card> {
     sectionId,
     createdAt,
     lastUsedAt,
+    useScore,
     favorite,
     deletedAt,
     originId,
@@ -1739,6 +1776,7 @@ class Card extends DataClass implements Insertable<Card> {
           other.sectionId == this.sectionId &&
           other.createdAt == this.createdAt &&
           other.lastUsedAt == this.lastUsedAt &&
+          other.useScore == this.useScore &&
           other.favorite == this.favorite &&
           other.deletedAt == this.deletedAt &&
           other.originId == this.originId);
@@ -1756,6 +1794,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
   final Value<String> sectionId;
   final Value<DateTime> createdAt;
   final Value<DateTime?> lastUsedAt;
+  final Value<double> useScore;
   final Value<bool> favorite;
   final Value<DateTime?> deletedAt;
   final Value<String?> originId;
@@ -1772,6 +1811,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
     this.sectionId = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.lastUsedAt = const Value.absent(),
+    this.useScore = const Value.absent(),
     this.favorite = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.originId = const Value.absent(),
@@ -1789,6 +1829,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
     required String sectionId,
     this.createdAt = const Value.absent(),
     this.lastUsedAt = const Value.absent(),
+    this.useScore = const Value.absent(),
     this.favorite = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.originId = const Value.absent(),
@@ -1810,6 +1851,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
     Expression<String>? sectionId,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? lastUsedAt,
+    Expression<double>? useScore,
     Expression<bool>? favorite,
     Expression<DateTime>? deletedAt,
     Expression<String>? originId,
@@ -1827,6 +1869,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
       if (sectionId != null) 'section_id': sectionId,
       if (createdAt != null) 'created_at': createdAt,
       if (lastUsedAt != null) 'last_used_at': lastUsedAt,
+      if (useScore != null) 'use_score': useScore,
       if (favorite != null) 'favorite': favorite,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (originId != null) 'origin_id': originId,
@@ -1846,6 +1889,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
     Value<String>? sectionId,
     Value<DateTime>? createdAt,
     Value<DateTime?>? lastUsedAt,
+    Value<double>? useScore,
     Value<bool>? favorite,
     Value<DateTime?>? deletedAt,
     Value<String?>? originId,
@@ -1863,6 +1907,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
       sectionId: sectionId ?? this.sectionId,
       createdAt: createdAt ?? this.createdAt,
       lastUsedAt: lastUsedAt ?? this.lastUsedAt,
+      useScore: useScore ?? this.useScore,
       favorite: favorite ?? this.favorite,
       deletedAt: deletedAt ?? this.deletedAt,
       originId: originId ?? this.originId,
@@ -1906,6 +1951,9 @@ class CardsCompanion extends UpdateCompanion<Card> {
     if (lastUsedAt.present) {
       map['last_used_at'] = Variable<DateTime>(lastUsedAt.value);
     }
+    if (useScore.present) {
+      map['use_score'] = Variable<double>(useScore.value);
+    }
     if (favorite.present) {
       map['favorite'] = Variable<bool>(favorite.value);
     }
@@ -1935,6 +1983,7 @@ class CardsCompanion extends UpdateCompanion<Card> {
           ..write('sectionId: $sectionId, ')
           ..write('createdAt: $createdAt, ')
           ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('useScore: $useScore, ')
           ..write('favorite: $favorite, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('originId: $originId, ')
@@ -3201,6 +3250,7 @@ typedef $$CardsTableCreateCompanionBuilder = CardsCompanion Function({
   required String sectionId,
   Value<DateTime> createdAt,
   Value<DateTime?> lastUsedAt,
+  Value<double> useScore,
   Value<bool> favorite,
   Value<DateTime?> deletedAt,
   Value<String?> originId,
@@ -3218,6 +3268,7 @@ typedef $$CardsTableUpdateCompanionBuilder = CardsCompanion Function({
   Value<String> sectionId,
   Value<DateTime> createdAt,
   Value<DateTime?> lastUsedAt,
+  Value<double> useScore,
   Value<bool> favorite,
   Value<DateTime?> deletedAt,
   Value<String?> originId,
@@ -3331,6 +3382,11 @@ class $$CardsTableFilterComposer extends Composer<_$AppDatabase, $CardsTable> {
 
   ColumnFilters<DateTime> get lastUsedAt => $composableBuilder(
     column: $table.lastUsedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get useScore => $composableBuilder(
+    column: $table.useScore,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3475,6 +3531,11 @@ class $$CardsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get useScore => $composableBuilder(
+    column: $table.useScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get favorite => $composableBuilder(
     column: $table.favorite,
     builder: (column) => ColumnOrderings(column),
@@ -3576,6 +3637,9 @@ class $$CardsTableAnnotationComposer
     column: $table.lastUsedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<double> get useScore =>
+      $composableBuilder(column: $table.useScore, builder: (column) => column);
 
   GeneratedColumn<bool> get favorite =>
       $composableBuilder(column: $table.favorite, builder: (column) => column);
@@ -3701,6 +3765,7 @@ class $$CardsTableTableManager
                 Value<String> sectionId = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> lastUsedAt = const Value.absent(),
+                Value<double> useScore = const Value.absent(),
                 Value<bool> favorite = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<String?> originId = const Value.absent(),
@@ -3717,6 +3782,7 @@ class $$CardsTableTableManager
                 sectionId: sectionId,
                 createdAt: createdAt,
                 lastUsedAt: lastUsedAt,
+                useScore: useScore,
                 favorite: favorite,
                 deletedAt: deletedAt,
                 originId: originId,
@@ -3735,6 +3801,7 @@ class $$CardsTableTableManager
                 required String sectionId,
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> lastUsedAt = const Value.absent(),
+                Value<double> useScore = const Value.absent(),
                 Value<bool> favorite = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<String?> originId = const Value.absent(),
@@ -3751,6 +3818,7 @@ class $$CardsTableTableManager
                 sectionId: sectionId,
                 createdAt: createdAt,
                 lastUsedAt: lastUsedAt,
+                useScore: useScore,
                 favorite: favorite,
                 deletedAt: deletedAt,
                 originId: originId,
