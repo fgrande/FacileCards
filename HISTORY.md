@@ -325,3 +325,4 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-12-30: inizio della versione iPhone: base in `app/ios` con le funzioni di sistema riscritte in Swift; scorciatoie e app per pagare rimandate (iOS non permette di fare come su Android), annunci di prova finché non c'è l'app AdMob per iOS.
 - 2026-12-30: iPhone: app per pagare da elenco fisso (Nessuna, Satispay) e azioni rapide con le prime 4 preferite al posto delle icone in Home (decisione 126), perché iOS non permette di fare come su Android.
 - 2026-12-30: registro: tappe per pubblicare su iPhone (prova su un iPhone anche non di Fabio col cavo, account gratuito da 7 giorni o iscrizione ad Apple, TestFlight per i tester, App Store).
+- 2026-12-30: 1.0.1+12 in produzione (Fabio, prima migrazione del database provata sul suo telefono); app AdMob collegata a Google Play.
