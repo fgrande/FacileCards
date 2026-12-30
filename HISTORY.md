@@ -320,3 +320,4 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-12-30: ordinamento "Più usate" (decisione 125), con un punteggio che dimezza ogni 30 giorni perché contino le tessere usate spesso adesso; prima migrazione del database (schema 2) con l'app già sui telefoni, provata anche aggiornando la 1.0.0+10 sull'emulatore.
 - 2026-12-30: versione 1.0.1+11 ("Più usate"); X.Y.Z passa a 1.0.1 per il cambio del database. Provata anche come aggiornamento release su release, perché R8 agisce solo lì.
 - 2026-12-30: 1.0.1+12, stesso codice della +11 (codice di versione 11 già usato su Google Play).
+- 2026-12-30: import da Supercards valutato e scartato: nessun export in file, il link `recover` è un token d'account sui loro server (API non documentate, condizioni d'uso, contro il "tutto locale"). Annotata in "Da fare" l'idea alternativa "Importa da più immagini" (screenshot dalla galleria).
