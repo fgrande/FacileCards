@@ -36,9 +36,11 @@ class _SetupScreenState extends State<SetupScreen> {
   @override
   void initState() {
     super.initState();
-    payAppInfo(satispayPackage).then((app) {
-      if (mounted && app != null) setState(() => _payApp ??= app);
-    });
+    if (payAppsDetected) {
+      payAppInfo(satispayPackage).then((app) {
+        if (mounted && app != null) setState(() => _payApp ??= app);
+      });
+    }
   }
 
   Future<void> _pickPayApp() async {

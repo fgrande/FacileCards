@@ -7,7 +7,8 @@
 // annunci si avviano dopo la prima schermata, e senza rete l'app funziona
 // come prima (lo spazio resta vuoto).
 
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kReleaseMode;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,23 +16,34 @@ import 'theme.dart';
 
 /// Blocchi di annunci. Nelle versioni di sviluppo si usano sempre quelli di
 /// prova di Google: i nostri non si toccano mai, nemmeno per prova (8.3).
+///
+/// Su iPhone per ora sempre quelli di prova, anche nella versione release:
+/// i blocchi veri dell'app AdMob per iOS vanno messi qui prima di pubblicarla
+/// sull'App Store (con l'ID dell'app in ios/Runner/Info.plist).
 abstract final class AdUnits {
   static const _testBanner = 'ca-app-pub-3940256099942544/9214589741';
 
   /// Prova per i banner a misura fissa, come il riquadro medio.
   static const _testFixedBanner = 'ca-app-pub-3940256099942544/6300978111';
 
-  static String get list =>
-      kReleaseMode ? 'ca-app-pub-4977111287348568/7537368684' : _testBanner;
-  static String get card =>
-      kReleaseMode ? 'ca-app-pub-4977111287348568/3598123679' : _testBanner;
-  static String get data => kReleaseMode
-      ? 'ca-app-pub-4977111287348568/8738906732'
-      : _testFixedBanner;
-  static String get sections =>
-      kReleaseMode ? 'ca-app-pub-4977111287348568/3991857417' : _testBanner;
-  static String get about =>
-      kReleaseMode ? 'ca-app-pub-4977111287348568/9162412714' : _testBanner;
+  static const _testBannerIos = 'ca-app-pub-3940256099942544/2435281174';
+  static const _testFixedBannerIos = 'ca-app-pub-3940256099942544/2934735716';
+
+  static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
+
+  /// Il blocco vero di Android nella versione release, se no quello di prova.
+  static String _unit(String android, {bool fixed = false}) {
+    if (_ios) return fixed ? _testFixedBannerIos : _testBannerIos;
+    if (kReleaseMode) return android;
+    return fixed ? _testFixedBanner : _testBanner;
+  }
+
+  static String get list => _unit('ca-app-pub-4977111287348568/7537368684');
+  static String get card => _unit('ca-app-pub-4977111287348568/3598123679');
+  static String get data =>
+      _unit('ca-app-pub-4977111287348568/8738906732', fixed: true);
+  static String get sections => _unit('ca-app-pub-4977111287348568/3991857417');
+  static String get about => _unit('ca-app-pub-4977111287348568/9162412714');
 }
 
 /// Solo per gli screenshot dello store (`--dart-define=SCREENSHOTS=true`):

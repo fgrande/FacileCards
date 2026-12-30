@@ -1,0 +1,5 @@
+/* Testi mostrati da iOS (permessi, nome). */
+"CFBundleDisplayName" = "FacileCards";
+"NSCameraUsageDescription" = "FacileCards usa la fotocamera per leggere il codice della tessera o per fotografarla.";
+"NSPhotoLibraryUsageDescription" = "FacileCards apre solo la foto che scegli, per leggerne il codice o salvarla con la tessera.";
+"NSUserTrackingUsageDescription" = "Serve a mostrarti annunci più adatti a te. Se non lo consenti vedrai comunque annunci, ma non personalizzati.";

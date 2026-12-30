@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../ads.dart';
@@ -61,9 +63,15 @@ class _CardListScreenState extends State<CardListScreen> {
   // ricostruzione (per esempio a ogni lettera della ricerca) è inutile.
   late final _cards = widget.database.watchActiveCards();
 
+  /// iPhone: le prime 4 preferite nelle azioni rapide, aggiornate quando
+  /// cambiano.
+  StreamSubscription<List<db.Card>>? _quickActions;
+  String _quickSignature = '';
+
   @override
   void initState() {
     super.initState();
+    _quickActions = _cards.listen(_syncQuickActions);
     _loadRefs();
     // "Apri con FacileCards": il file si apre dopo che l'elenco è comparso,
     // così l'avvio resta rapido; con l'app già aperta arriva un avviso.
@@ -99,6 +107,23 @@ class _CardListScreenState extends State<CardListScreen> {
     }
     Ads.instance.start();
     await _openIncoming();
+  }
+
+  @override
+  void dispose() {
+    _quickActions?.cancel();
+    super.dispose();
+  }
+
+  /// Preferite in ordine di nome: sempre le stesse, qualunque ordinamento.
+  void _syncQuickActions(List<db.Card> cards) {
+    final favorites = cards.where((c) => c.favorite).toList()
+      ..sort((a, b) => compareNames(a.name, b.name));
+    final top = [for (final c in favorites.take(4)) (id: c.id, name: c.name)];
+    final signature = top.map((c) => '${c.id}\u0000${c.name}').join('\u0001');
+    if (signature == _quickSignature) return;
+    _quickSignature = signature;
+    setQuickActions(top);
   }
 
   Future<void> _openShortcut() async {

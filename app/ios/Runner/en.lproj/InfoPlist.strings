@@ -1,0 +1,5 @@
+/* Testi mostrati da iOS (permessi, nome). */
+"CFBundleDisplayName" = "FacileCards";
+"NSCameraUsageDescription" = "FacileCards uses the camera to read your card's code or to take a photo of the card.";
+"NSPhotoLibraryUsageDescription" = "FacileCards opens only the photo you choose, to read a code or to save it with the card.";
+"NSUserTrackingUsageDescription" = "This lets ads be more relevant to you. If you don't allow it, you'll still see ads, but not personalised ones.";

@@ -322,3 +322,5 @@ Cronologia di ciò che è stato deciso e fatto, in ordine. Serve per ricordare *
 - 2026-12-30: 1.0.1+12, stesso codice della +11 (codice di versione 11 già usato su Google Play).
 - 2026-12-30: import da Supercards valutato e scartato: nessun export in file, il link `recover` è un token d'account sui loro server (API non documentate, condizioni d'uso, contro il "tutto locale"). Annotata in "Da fare" l'idea alternativa "Importa da più immagini" (screenshot dalla galleria).
 - 2026-12-30: catalogo: Action (QR, blu scuro), dopo la 1.0.1+12: arriverà con la versione successiva.
+- 2026-12-30: inizio della versione iPhone: base in `app/ios` con le funzioni di sistema riscritte in Swift; scorciatoie e app per pagare rimandate (iOS non permette di fare come su Android), annunci di prova finché non c'è l'app AdMob per iOS.
+- 2026-12-30: iPhone: app per pagare da elenco fisso (Nessuna, Satispay) e azioni rapide con le prime 4 preferite al posto delle icone in Home (decisione 126), perché iOS non permette di fare come su Android.

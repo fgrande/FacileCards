@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/services.dart';
 
 const _channel = MethodChannel('facilecards/system');
@@ -132,6 +134,20 @@ class PayApp {
           m['label'] as String,
           m['icon'] as Uint8List,
         );
+}
+
+/// Su Android le app per pagare sono quelle trovate sul telefono; su iPhone
+/// (che non lascia vedere le app installate) un elenco fisso, quindi non si
+/// sa se ci sono e nella configurazione non se ne propone nessuna.
+bool get payAppsDetected => defaultTargetPlatform == TargetPlatform.android;
+
+/// iPhone: azioni rapide sull'icona di FacileCards (tenendola premuta), al
+/// posto delle icone delle tessere in Home. Su Android non fa niente.
+Future<void> setQuickActions(List<({String id, String name})> cards) async {
+  if (defaultTargetPlatform != TargetPlatform.iOS) return;
+  await _channel.invokeMethod('setQuickActions', [
+    for (final c in cards) {'id': c.id, 'name': c.name},
+  ]);
 }
 
 /// Pacchetto di Satispay: proposto nella configurazione iniziale se c'è.
