@@ -26,6 +26,8 @@ import 'database.dart';
 List<CardTypesCompanion> catalogTypes() => [
   _t('abbonamento-musei', 'Abbonamento Musei', 0xFF00A19A, format: 'qrCode'),
   _t('aci', 'ACI', 0xFF0A3D91, format: 'code128'),
+  // Carta cliente digitale dell'app Action: QR su blu scuro (screenshot).
+  _t('action', 'Action', 0xFF00148C, format: 'qrCode'),
   _t('acqua-e-sapone', 'Acqua & Sapone', 0xFF1B4A9C, format: 'ean13'),
   // Giallo del marchio, scurito come Tigros (scritte bianche); formato da
   // confermare.
